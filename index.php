@@ -6,8 +6,7 @@ if (!isset($_SESSION['user_id'])) {
   exit;
 }
 
-$nombre = htmlspecialchars($_SESSION['user_nombre']);
-$correo = htmlspecialchars($_SESSION['user_correo']);
+$correo = htmlspecialchars($_SESSION['correo']);
 ?>
 
 <?php
@@ -15,6 +14,7 @@ $correo = htmlspecialchars($_SESSION['user_correo']);
 ?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <title>STX GROUP - Portal de Aplicaciones</title>
@@ -69,7 +69,7 @@ $correo = htmlspecialchars($_SESSION['user_correo']);
       width: 300px;
       text-align: center;
       color: #000;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
       transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
       animation: fadeInUp 0.6s ease both;
       overflow: hidden;
@@ -95,7 +95,7 @@ $correo = htmlspecialchars($_SESSION['user_correo']);
     .app-card:hover {
       transform: translateY(-8px);
       background-color: rgba(255, 255, 255, 0.12);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
     }
 
     .app-card img {
@@ -146,7 +146,7 @@ $correo = htmlspecialchars($_SESSION['user_correo']);
     .app-card a:hover {
       filter: brightness(1.1);
       transform: scale(1.03);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     }
 
     footer {
@@ -159,19 +159,39 @@ $correo = htmlspecialchars($_SESSION['user_correo']);
     }
 
     @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @keyframes pulse {
-      0%   { transform: scale(1); }
-      50%  { transform: scale(1.1); }
-      100% { transform: scale(1); }
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+
+      100% {
+        transform: scale(1);
+      }
     }
 
     @keyframes borderMove {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 200% 50%;
+      }
     }
 
     @media (max-width: 768px) {
@@ -179,12 +199,14 @@ $correo = htmlspecialchars($_SESSION['user_correo']);
         flex-direction: column;
         align-items: center;
       }
+
       .app-card {
         width: 90%;
       }
     }
   </style>
 </head>
+
 <body>
 
   <header>
@@ -193,39 +215,40 @@ $correo = htmlspecialchars($_SESSION['user_correo']);
   </header>
 
   <?php if ($_SESSION['permisos']['tickets'] === 1): ?>
-  <div class="apps-container">
-    <div class="app-card">
-      <img src="app_tickets.png" alt="Logo Tickets">
-      <h2>Tickets</h2>
-      <p>Gestión y seguimiento de solicitudes internas.</p>
-      <a href="https://tickets.app-setramex.com/">Ingresar</a>
-    </div>
-  <?php endif; ?>
+    <div class="apps-container">
+      <div class="app-card">
+        <img src="app_tickets.png" alt="Logo Tickets">
+        <h2>Tickets</h2>
+        <p>Gestión y seguimiento de solicitudes internas.</p>
+        <a href="https://tickets.app-setramex.com/">Ingresar</a>
+      </div>
+    <?php endif; ?>
 
-  <?php if ($_SESSION['permisos']['Argos'] === 1): ?>
-    <div class="app-card">
-      <img src="app_argos.png" alt="Logo Argos">
-      <h2>Proyecto Argos</h2>
-      <p>Sistema de gestión de tractocamiones: rendimiento, relenti y más.</p>
-      <a href="https://argos.app-setramex.com/">Ingresar</a>
-    </div>
+    <?php if ($_SESSION['permisos']['Argos'] === 1): ?>
+      <div class="app-card">
+        <img src="app_argos.png" alt="Logo Argos">
+        <h2>Proyecto Argos</h2>
+        <p>Sistema de gestión de tractocamiones: rendimiento, relenti y más.</p>
+        <a href="https://argos.app-setramex.com/">Ingresar</a>
+      </div>
     <?php endif; ?>
 
     <?php if ($_SESSION['permisos']['Balance'] === 1): ?>
-    <div class="app-card">
-      <img src="app_balances.png" alt="Logo Balance Directivo">
-      <h2>Balance Directivo</h2>
-      <p>Control total en cada nivel. Análisis claro para decisiones estratégicas.</p>
-      <a href="https://balance-directivo.app-setramex.com/">Ingresar</a>
-    </div>
+      <div class="app-card">
+        <img src="app_balances.png" alt="Logo Balance Directivo">
+        <h2>Balance Directivo</h2>
+        <p>Control total en cada nivel. Análisis claro para decisiones estratégicas.</p>
+        <a href="https://balance-directivo.app-setramex.com/">Ingresar</a>
+      </div>
     <?php endif; ?>
   </div>
 
-    <a href="logout.php" class="btn-logout">Cerrar sesión</a>
+  <a href="logout.php" class="btn-logout">Cerrar sesión</a>
 
   <footer>
     &copy; <?php echo date("Y"); ?> STX GROUP | Todos los derechos reservados
   </footer>
 
 </body>
+
 </html>
